@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Editor de Pixel Art</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background-color: #f0f0f0;
+    }
+
+    #grid {
+      display: grid;
+      grid-template-columns: repeat(100, 8px); /* 100 colunas de 8px */
+      grid-template-rows: repeat(60, 8px);     /* 80 linhas de 8px */
+      gap: 1px;
+      margin: 20px auto;
+      width: fit-content;
+    }
+
+    .pixel {
+      width: 8px;
+      height: 8px;
+      background-color: white;
+      border: 1px solid #ddd;
+      box-sizing: border-box;
+    }
+
+    .palette {
+      margin: 20px auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      max-width: 800px;
+    }
+
+    .color {
+      width: 30px;
+      height: 30px;
+      margin: 4px;
+      border: 2px solid #aaa;
+      cursor: pointer;
+    }
+
+    .selected {
+      border: 3px solid black;
+    }
+
+    #tools {
+      margin: 20px;
+    }
+
+    #eraser {
+      padding: 10px 20px;
+      font-size: 16px;
+      background-color: #e53935;
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+
+    #eraser.selected {
+      background-color: #b71c1c;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Pixel Art 100x80</h1>
+  <p>Clique em uma cor e depois desenhe clicando nos quadrados. Use a borracha para apagar.</p>
+
+  <div class="palette" id="palette">
+    <!-- Cores escuras e claras -->
+    <div class="color" style="background-color: #000000;" data-color="#000000"></div> <!-- Preto -->
+
+    <div class="color" style="background-color: #0d47a1;" data-color="#0d47a1"></div> <!-- Azul escuro -->
+    <div class="color" style="background-color: #64b5f6;" data-color="#64b5f6"></div> <!-- Azul claro -->
+
+    <div class="color" style="background-color: #1b5e20;" data-color="#1b5e20"></div> <!-- Verde escuro -->
+    <div class="color" style="background-color: #81c784;" data-color="#81c784"></div> <!-- Verde claro -->
+
+    <div class="color" style="background-color: #b71c1c;" data-color="#b71c1c"></div> <!-- Vermelho escuro -->
+    <div class="color" style="background-color: #ef9a9a;" data-color="#ef9a9a"></div> <!-- Vermelho claro -->
+
+    <div class="color" style="background-color: #f57f17;" data-color="#f57f17"></div> <!-- Amarelo escuro -->
+    <div class="color" style="background-color: #fff176;" data-color="#fff176"></div> <!-- Amarelo claro -->
+
+    <div class="color" style="background-color: #e65100;" data-color="#e65100"></div> <!-- Laranja escuro -->
+    <div class="color" style="background-color: #ffcc80;" data-color="#ffcc80"></div> <!-- Laranja claro -->
+
+    <div class="color" style="background-color: #4a148c;" data-color="#4a148c"></div> <!-- Roxo escuro -->
+    <div class="color" style="background-color: #ce93d8;" data-color="#ce93d8"></div> <!-- Roxo claro -->
+
+    <div class="color" style="background-color: #880e4f;" data-color="#880e4f"></div> <!-- Rosa escuro -->
+    <div class="color" style="background-color: #f8bbd0;" data-color="#f8bbd0"></div> <!-- Rosa claro -->
+
+    <div class="color" style="background-color: #006064;" data-color="#006064"></div> <!-- Ciano escuro -->
+    <div class="color" style="background-color: #80deea;" data-color="#80deea"></div> <!-- Ciano claro -->
+  </div>
+
+  <div id="tools">
+    <button id="eraser">Borracha</button>
+  </div>
+
+  <div id="grid"></div>
+
+  <script>
+    const grid = document.getElementById('grid');
+    const palette = document.getElementById('palette');
+    const eraser = document.getElementById('eraser');
+    let currentColor = '#000000';
+    let isErasing = false;
+
+    // Criar pixels (100 x 80)
+    for (let i = 0; i < 100 * 80; i++) {
+      const pixel = document.createElement('div');
+      pixel.classList.add('pixel');
+      pixel.addEventListener('mousedown', () => {
+        pixel.style.backgroundColor = isErasing ? 'white' : currentColor;
+      });
+      pixel.addEventListener('mouseover', (e) => {
+        if (e.buttons === 1) {
+          pixel.style.backgroundColor = isErasing ? 'white' : currentColor;
+        }
+      });
+      grid.appendChild(pixel);
+    }
+
+    // Seleção de cor
+    palette.querySelectorAll('.color').forEach(colorEl => {
+      colorEl.addEventListener('click', () => {
+        isErasing = false;
+        eraser.classList.remove('selected');
+        palette.querySelectorAll('.color').forEach(c => c.classList.remove('selected'));
+        colorEl.classList.add('selected');
+        currentColor = colorEl.getAttribute('data-color');
+      });
+    });
+
+    // Borracha
+    eraser.addEventListener('click', () => {
+      isErasing = !isErasing;
+      eraser.classList.toggle('selected');
+      palette.querySelectorAll('.color').forEach(c => c.classList.remove('selected'));
+    });
+  </script>
+
+</body>
+</html>

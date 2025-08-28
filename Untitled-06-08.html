@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Desenhe</title>
+  <style>
+    body {
+      background-color: #f0f0f0;
+      text-align: center;
+      font-family: Arial, sans-serif;
+    }
+
+    #canvas {
+      border: 2px solid #333;
+      background-color: white;
+      margin-top: 20px;
+      cursor: crosshair;
+    }
+
+    .color-palette {
+      margin-top: 20px;
+    }
+
+    .color {
+      display: inline-block;
+      width: 30px;
+      height: 30px;
+      margin: 5px;
+      border: 2px solid #aaa;
+      cursor: pointer;
+    }
+
+    #clearBtn {
+      margin-top: 20px;
+      padding: 10px 20px;
+      font-size: 16px;
+      background-color: #e53935;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    #clearBtn:hover {
+      background-color: #c62828;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Desenha aqui, bundudo</h1>
+  <p>Escolhe essa praga e faz</p>
+
+  <div class="color-palette">
+    <!-- Escuro e claro de cada cor -->
+    <div class="color" style="background-color: #000000;" onclick="setColor('#000000')"></div> <!-- Preto -->
+    <div class="color" style="background-color: #0d47a1;" onclick="setColor('#0d47a1')"></div> <!-- Azul escuro -->
+    <div class="color" style="background-color: #64b5f6;" onclick="setColor('#64b5f6')"></div> <!-- Azul claro -->
+
+    <div class="color" style="background-color: #1b5e20;" onclick="setColor('#1b5e20')"></div> <!-- Verde escuro -->
+    <div class="color" style="background-color: #81c784;" onclick="setColor('#81c784')"></div> <!-- Verde claro -->
+
+    <div class="color" style="background-color: #b71c1c;" onclick="setColor('#b71c1c')"></div> <!-- Vermelho escuro -->
+    <div class="color" style="background-color: #ef9a9a;" onclick="setColor('#ef9a9a')"></div> <!-- Vermelho claro -->
+
+    <div class="color" style="background-color: #f57f17;" onclick="setColor('#f57f17')"></div> <!-- Amarelo escuro -->
+    <div class="color" style="background-color: #fff176;" onclick="setColor('#fff176')"></div> <!-- Amarelo claro -->
+
+    <div class="color" style="background-color: #e65100;" onclick="setColor('#e65100')"></div> <!-- Laranja escuro -->
+    <div class="color" style="background-color: #ffcc80;" onclick="setColor('#ffcc80')"></div> <!-- Laranja claro -->
+
+    <div class="color" style="background-color: #4a148c;" onclick="setColor('#4a148c')"></div> <!-- Roxo escuro -->
+    <div class="color" style="background-color: #ce93d8;" onclick="setColor('#ce93d8')"></div> <!-- Roxo claro -->
+
+    <div class="color" style="background-color: #880e4f;" onclick="setColor('#880e4f')"></div> <!-- Rosa escuro -->
+    <div class="color" style="background-color: #f8bbd0;" onclick="setColor('#f8bbd0')"></div> <!-- Rosa claro -->
+
+    <div class="color" style="background-color: #006064;" onclick="setColor('#006064')"></div> <!-- Ciano escuro -->
+    <div class="color" style="background-color: #80deea;" onclick="setColor('#80deea')"></div> <!-- Ciano claro -->
+  </div>
+
+  <!-- Botão para limpar o canvas -->
+  <button id="clearBtn" onclick="limparCanvas()">Limpar Último Traço</button>
+
+  <br>
+
+  <!-- Área de desenho -->
+  <canvas id="canvas" width="800" height="500"></canvas>
+
+  <script>
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    let drawing = false;
+    let currentColor = '#000000';
+
+    canvas.addEventListener('mousedown', () => drawing = true);
+    canvas.addEventListener('mouseup', () => drawing = false);
+    canvas.addEventListener('mouseout', () => drawing = false);
+
+    canvas.addEventListener('mousemove', draw);
+
+    function setColor(color) {
+      currentColor = color;
+    }
+
+    function draw(e) {
+      if (!drawing) return;
+
+      const rect = canvas.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+
+      ctx.fillStyle = currentColor;
+      ctx.beginPath();
+      ctx.arc(x, y, 4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    function limparCanvas() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+  </script>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Botão1</title>
+</head>
+<body>
+
+<button onclick="irParaLinkd()">Dificuldades:
+</button>
+
+<script>
+  function irParaLinkd() {
+    const link = "https://www.youtube.com/watch?v=u89XfBFd4Mw"; // Altere esse link como quiser
+    window.location.href = link; // Redireciona imediatamente
+  }
+</script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Botão2</title>
+</head>
+<body>
+
+<button onclick="irParaLinkr()">Reflexões:
+</button>
+
+<script>
+  function irParaLinkr() {
+    const link = "https://www.youtube.com/watch?v=3OnjOv_TtXo"; // Altere esse link como quiser
+    window.location.href = link; // Redireciona imediatamente
+  }
+</script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Botão3</title>
+</head>
+<body>
+
+<button onclick="irParaLink()">Dicas
+</button>
+
+<script>
+  function irParaLink() {
+    const link = ""; // Altere esse link como quiser
+    window.location.href = link; // Redireciona imediatamente
+  }
+</script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Botão4</title>
+</head>
+<body>
+
+<button onclick="irParaLink()">Dicas
+</button>
+
+<script>
+  function irParaLink() {
+    const link = "https://www.youtube.com/@GLArt"; // Altere esse link como quiser
+    window.location.href = link; // Redireciona imediatamente
+  }
+</script>
+
+</body>
+</html>
